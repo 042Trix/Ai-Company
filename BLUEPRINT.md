@@ -204,21 +204,6 @@ Using those 5 inputs, the onboarding workflow researches the market and generate
 
 ---
 
-## Phase 0: Onboarding (How to Start an AI-Only Company)
-
-*Added Jan 2, 2027 as a field lesson from LawnSvc, which skipped this phase. With the ten Part 1 areas never defined for the company, agents filled the holes with guesses or one-off questions to the owner.*
-
-Part 1 lists what must be defined. Part 2 is the tooling that runs it. Phase 0 is the bridge: it turns Part 1 into one company's own locked documents before any Build work starts. Nothing in Build, Grow or Support may begin until Phase 0 exits.
-
-**Steps**
-1. **Seed.** Collect the Human Seed (above). If the company already exists, harvest it from records instead of re-asking.
-2. **Harvest.** For each of the ten Part 1 areas, in order, the coordinator fills every item from what the owner has already said or approved: transcripts, decision logs, locked docs, memory. Each item is tagged ANSWERED (owner's exact words plus date and source), TEAM-DECIDED, NEEDS CONFIRM (a seat's or the coordinator's call the owner never stated), or GAP (nothing on record). Boilerplate items take the blueprint default and are marked DEFAULT instead of asked.
-3. **One batch.** Every GAP and NEEDS CONFIRM item goes to the owner in a single list, each with a recommended default, so "defaults OK" plus exceptions closes it. No one-off questions.
-4. **Lock.** Answers are written once as the company's instance documents, one per Part 1 area, stored in the company repo or docs home and quoted in the Locked Decisions Ledger. Founder-only facts are saved as files and never asked again.
-5. **Layer 0.** The coordinator compiles the always-on constitution (about one page) and the role-scoped context matrix from the locked documents, so every agent loads the same truth.
-
-**Exit check (Hard).** All ten areas have an instance document with no open GAP items; the Human Seed caps and rails are set; Layer 0 exists; and the owner has approved the set once. A company that started without Phase 0 runs it retroactively, and the first owner-decision overload is the trigger.
-
 ## Context Architecture & Bloat Management Across Roles
 
 To prevent context bloat, slow runs, and buried rules, context is split into three strict layers:
@@ -269,6 +254,24 @@ Additional captured requirements (added Dec 19, 2026 after reviewing reference b
   - OPA Policy Kernel: Evaluate Open Policy Agent (open-policy-agent/opa) as the concrete non-LLM policy engine holding autonomy tiers, spend caps, and action rules as code.
   - Idempotent Checkpoint & Resume + Per-Run Limits: Store checkpoint state outside the agent runner so reruns never create duplicate PRs, repeat emails, or double charges. Enforce per-run timeout, turn cap, max 2 repair cycles, one active run at a time, and hard external spend caps (since model-estimated budgets can overshoot).
   - Hard Tool Scoping & Verification Utilities: Enforce read-only tool permissions for the Auditor/Challenger at the runtime layer (not in prompts). Bookmark vercel-labs/agent-browser for QA evidence capture on live customer flows and OrchestratorInc/agent-orchestrator as a dispatch reference for code-shipping companies.
+
+## Implementation Method: Standing Up Parts 1 & 2
+
+*Added Jan 2, 2027 as a field lesson from LawnSvc. The ten Part 1 areas were never defined for the company, so agents filled the holes with guesses or one-off questions to the owner.*
+
+This is the method for implementing Part 1 and Part 2 for one company. Part 1 lists what must be defined. Part 2 is the tooling that runs it. After both are implemented, the company can begin executing.
+
+**Implement Part 1.** Define every Part 1 item for this company.
+1. **Seed.** Collect the Human Seed. If the company already exists, harvest it from records instead of re-asking.
+2. **Harvest.** For each of the ten Part 1 areas, in order, fill every item from what the owner has already said or approved: transcripts, decision logs, locked docs, memory. Tag each item ANSWERED (owner's exact words plus date and source), NEEDS CONFIRM (a seat's or the coordinator's call the owner never stated), DEFAULT (blueprint default for boilerplate), or GAP (nothing on record).
+3. **One batch.** Every GAP and NEEDS CONFIRM item goes to the owner in a single list, each with a recommended default, so "defaults OK" plus exceptions closes it. No one-off questions.
+4. **Lock.** Write the answers once as the company's instance documents, one per Part 1 area, stored in the company repo or docs home and quoted in the Locked Decisions Ledger. Founder-only facts are saved as files and never asked again.
+
+**Implement Part 2.** Select and configure the tooling and agents that deliver the locked Part 1 items.
+5. **Map tooling.** For every locked Part 1 item, name the Part 2 tool or agent that delivers it, then configure that tool or agent.
+6. **Layer 0.** Compile the one-page rulebook every agent reads (the always-on constitution) and the role-scoped context matrix from the locked documents.
+
+**Ready to Execute.** The company starts executing only when every Part 1 area is locked and every Part 2 tool and agent is mapped to the Part 1 items it delivers. A company that started without this method runs it retroactively; the first owner-decision overload is the trigger.
 
 ## Appendix: Initial Landscape & Hard-Wall Notes (Dec 2026)
 

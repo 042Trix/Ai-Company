@@ -25,6 +25,7 @@ The core idea is a "company factory." Most of what an AI-only business needs (or
 - **The Human Seed**: the minimal 5-minute founder intake, and what agents draft from it.
 - **Context Architecture & Bloat Management Across Roles**: Layer 0 (Always-On Constitution), Layer 1 (role-scoped context matrix), and Layer 2 (institutional memory and retrieval discipline).
 - **Part 2: Tooling & Infrastructure**: requirements captured so far.
+- **Implementation Method: Standing Up Parts 1 & 2**: how to define every Part 1 item for a company, then map Part 2 tools and agents to those items, before execution starts.
 - **Appendix**: initial landscape and hard-wall notes.
 - **Appendix B**: reference builds and verified research on validation token usage and cross-model challengers.
 
